@@ -79,7 +79,7 @@ for FILE in "$@"; do
   
   # --- Pixeldrain Upload Strategy ---
   echo -e "${BLD_GRN}Uploading $FILENAME to Pixeldrain... ${RST}"
-  RESPONSE_PX=$(curl -# -u :"$PIXELDRAIN_TOKEN" -T "$FILE" https://pixeldrain.com/api/file/)
+  RESPONSE_PX=$(curl -g -# -u :"$PIXELDRAIN_TOKEN" -T "$FILE" https://pixeldrain.com/api/file/)
   PX_ID=$(echo "$RESPONSE_PX" | grep -oP '(?<="id":")[^"]*')
   PXLINK="https://pixeldrain.com/u/${PX_ID}"
 
